@@ -10,33 +10,64 @@ When sales performance analysis is used effectively, it serves as a powerful too
 The objective of this project is to transform raw, inconsistent retail sale data into meaningful insights through cleaning and analysis. By addressing duplicates, missing values, and formatting errors, the dataset will be prepared for reporting and visualization. 
 
 ### Exploratory Analysis
-The Dirty Cafe Sales dataset contains 10,000 rows of synthetic data representing sales transactions in a cafe. This dataset is intentionally "dirty," with missing values, inconsistent data, and errors introduced to provide a realistic scenario for data cleaning and exploratory data analysis (EDA).
+The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collection of information pertaining to the sales transactions of various vehicles. This dataset encompasses details such as the year, make, model, trim, body type, transmission type, VIN (Vehicle Identification Number), state of registration, condition rating, odometer reading, exterior and interior colors, seller information, Manheim Market Report (MMR) values, selling prices, and sale dates.
 
-- **Transaction ID:** A unique identifier for each transaction.
-- **Item:** The name of the purchased item.
-- **Quantity:** The quantity of the item purchased.
-- **Price Per Unit:** The static price of a single unit of the item.
-- **Total Spent:** The total amount spent on the transaction. Calculated as Quantity * Price Per Unit.
-- **Payment Method:** The method of payment used. May contain missing or invalid values. (Cash, Credit Card)
-- **Location:** The location where the transaction occurred. (In-store, Online)
-- **Transaction Date:** The date of the transaction.
+- Year: The manufacturing year of the vehicle.
+- Make: The brand or manufacturer of the vehicle.
+- Model: The specific model of the vehicle.
+- Trim: Additional designation for the vehicle model.
+- Body: The body type of the vehicle (e.g., SUV, Sedan).
+- Transmission: The type of transmission in the vehicle (e.g., automatic).
+- VIN: Vehicle Identification Number, a unique code for each vehicle.
+- State: The state where the vehicle is registered.
+- Condition: Condition of the vehicle, possibly rated on a scale.
+- Odometer: The mileage or distance traveled by the vehicle.
+- Color: The color of the vehicle (e.g., white).
+- Interior: The interior color of the vehicle (e.g., black).
+- Seller: The seller of the vehicle.
+- MMR: The Manheim Market Report (MMR) values.
+- Selling Price: The selling price of the vehicle.
+- Sale Date: The date the vehicle was sold including tay of the week and time.
 
 ### Data Preprocessing and Cleaning
 
 The first step involed structuring the dataset into an Excel table. This makes the dataset easier to filter, manage, and sort.
 
-<img width="266" height="162" alt="image" src="https://github.com/user-attachments/assets/c82eabd6-ccff-4919-830a-dae770363601" />
-
+<img width="267" height="161" alt="image" src="https://github.com/user-attachments/assets/7f2a6b72-4e6c-4018-975f-850996fa0a11" />
 
 After applying Excel's duplicate detection, no duplicates were found. 
 
 <img width="243" height="145" alt="image" src="https://github.com/user-attachments/assets/feb5750c-16ec-4700-9c32-f6e88f5c22c8" />
 
-A NULL count was calculated across the dataset and for each column. Items, Quantity, Price Per Unit, Total Spent, Payment Method, Location, and Transaction Date contained a total of 6,826 null values. 
+### Handling Missing Values with Power Query
 
-<img width="193" height="417" alt="image" src="https://github.com/user-attachments/assets/707338dc-1223-402a-b018-6462f4ddc87a" />
+Given the dataset size of 558,838 rows, Power Query was used to efficiently identify and quantify missing values. The dataset was loaded into Power Query, where the Column Quality and Column Profile tools provided a summary of valid, error, and empty values across all fields. 
 
+The following counts of missing values were identified:
+- **Year:** 0
+- **Make:** 10,301
+- **Model:** 72
+- **Trim:** 10,651
+- **Body:** 13,195
+- **Transmission:**  65,352
+- **VIN:** 4
+- **State:** 0
+- **Condition:** 11,820 
+- **Odometer:** 94
+- **Color:** 749
+- **Interior:** 749
+- **Seller:** 0
+- **MMR**: 38
+- **Selling Price:** 12
+- **Sale Date:** 12
 
+These counts highlight where data gaps exist, particularly in fields such as Make, Trim, Body, Transmission, and Condition, which contain a significant number of missing entries. 
+
+#### Strategy Applied
+
+- Critical Fields (Removed Nulls) : Rows with missing values in VIN, Selling Price, and Sale Date were removed. These fields are essential for uniquely identifying transactions and ensuring accurate reporting.
+- Optional Fields (Replaced Nulls): For descriptive fields such as Trim, Body, Transmission, Color, Interior, and Condition, nulls were replaced with the placeholder value “Unknown”. This preserved the dataset size while maintaining clarity in reporting
+- Non-Critical Fields (Kept as-is): Fields with very low null counts (e.g., Odometer, MMR, Model) were retained with blanks, as their absence did not materially affect analysis.
 
 ### Data Transformation
 
