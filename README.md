@@ -12,22 +12,22 @@ The objective of this project is to transform raw, inconsistent retail sale data
 ### Exploratory Analysis
 The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collection of information pertaining to the sales transactions of various vehicles. This dataset encompasses details such as the year, make, model, trim, body type, transmission type, VIN (Vehicle Identification Number), state of registration, condition rating, odometer reading, exterior and interior colors, seller information, Manheim Market Report (MMR) values, selling prices, and sale dates.
 
-- Year: The manufacturing year of the vehicle.
-- Make: The brand or manufacturer of the vehicle.
-- Model: The specific model of the vehicle.
-- Trim: Additional designation for the vehicle model.
-- Body: The body type of the vehicle (e.g., SUV, Sedan).
-- Transmission: The type of transmission in the vehicle (e.g., automatic).
-- VIN: Vehicle Identification Number, a unique code for each vehicle.
-- State: The state where the vehicle is registered.
-- Condition: Condition of the vehicle, possibly rated on a scale.
-- Odometer: The mileage or distance traveled by the vehicle.
-- Color: The color of the vehicle (e.g., white).
-- Interior: The interior color of the vehicle (e.g., black).
-- Seller: The seller of the vehicle.
-- MMR: The Manheim Market Report (MMR) values.
-- Selling Price: The selling price of the vehicle.
-- Sale Date: The date the vehicle was sold including tay of the week and time.
+- **Year:** The manufacturing year of the vehicle.
+- **Make:** The brand or manufacturer of the vehicle.
+- **Model:** The specific model of the vehicle.
+- **Trim:** Additional designation for the vehicle model.
+- **Body:** The body type of the vehicle (e.g., SUV, Sedan).
+- **Transmission:** The type of transmission in the vehicle (e.g., automatic).
+- **VIN**: Vehicle Identification Number, a unique code for each vehicle.
+- **State:** The state where the vehicle is registered.
+- **Condition:** Condition of the vehicle, possibly rated on a scale.
+- **Odometer:** The mileage or distance traveled by the vehicle.
+- **Color:** The color of the vehicle (e.g., white).
+- **Interior:** The interior color of the vehicle (e.g., black).
+- **Seller:** The seller of the vehicle.
+- **MMR:** The Manheim Market Report (MMR) values.
+- **Selling Price:** The selling price of the vehicle.
+- **Sale Date:** The date the vehicle was sold including tay of the week and time.
 
 ### Data Preprocessing and Cleaning
 
@@ -66,36 +66,54 @@ These counts highlight where data gaps exist, particularly in fields such as Mak
 #### Strategy Applied
 
 - Critical Fields (Removed Nulls) : Rows with missing values in VIN, Selling Price, and Sale Date were removed. These fields are essential for uniquely identifying transactions and ensuring accurate reporting.
-- Optional Fields (Replaced Nulls): For descriptive fields such as Trim, Body, Transmission, Color, Interior, and Condition, nulls were replaced with the placeholder value “Unknown”. This preserved the dataset size while maintaining clarity in reporting
+- *Condition* Field (Numeric Replacement): Since the Condition column is a numeric scale ranging from 1 to 49, nulls were replaced with the numeric value `0`, representing “Unknown.”
+
+  <img width="878" height="330" alt="image" src="https://github.com/user-attachments/assets/b9416068-931e-4f5d-b73f-f82b3a105176" />
+
+- Optional Fields (Replaced Nulls): For descriptive fields such as Trim, Body, Transmission, Color, and Interior nulls were replaced with the placeholder value “Unknown”. This preserved the dataset size while maintaining clarity.
+
+  <img width="878" height="372" alt="image" src="https://github.com/user-attachments/assets/c4bf48f1-4076-486c-b87a-ab2a3f8b50e0" />
+
 - Non-Critical Fields (Kept as-is): Fields with very low null counts (e.g., Odometer, MMR, Model) were retained with blanks, as their absence did not materially affect analysis.
 
-### Data Transformation
 
-Create a lookup table to pull the correct price into the dataset.
+### Date Transformation
+The original dataset contained sale date in this format:
 ```
-=XLOOKUP([@Item], ItemPriceTable[Item], ItemPriceTable[Price])
+Wed Feb 04 2015 04:30:00 GMT -0800 (PST)
 ```
+To make the data easier to analyze, the column was transformed in Power Query by splitting it into separate components.
 
-Filling Null Prices with the Dictionary
-```
-=IF(ISBLANK([@Price]), XLOOKUP([@Item], ItemPriceTable[Item], ItemPriceTable[Price]), [@Price])
-```
+<img width="878" height="562" alt="image" src="https://github.com/user-attachments/assets/a959598a-1ff2-4994-a7c0-4bc9ab8919cb" />
 
-Filling Null Items Using Reverse Dictionary
-```
-=IF(ISBLANK([@Item]), XLOOKUP([@Price], PriceItemTable[Price], PriceItemTable[Item]), [@Item])
-```
+The resulting columns were renamed to:
+- SaleDayOfWeek
+- SaleMonth
+- SaleDay
+- SaleYear
+- SaleTime
+  
+**Before (original timestamp column):**
+| Timestamp |
+|------------------------------------------|
+| Wed Feb 04 2015 04:30:00 GMT -0800 (PST) |
 
-Filling Quantity Null Values Using Median
-```
-=IF(ISBLANK([@Quantity]), MEDIAN(QuantityColumn), [@Quantity])
-```
+  **After (split into separate columns):**
+| SaleDayOfWeek | SaleMonth | SaleDay | SaleYear | SaleTime | 
+|-----------|-------|-----|------|----------|
+| Wed | Feb | 04 | 2015 | 04:30:00 |
 
- Filling Total Spent Null
- 
- ```
-=IF(ISBLANK([@TotalSpent]), [@Quantity]*[@Price], [@TotalSpent])
-```
+
+### Outcome
+
+After applying these transformations in Power Query, the dataset was reloaded into Excel with:
+
+- All critical records intact and complete.  
+- Optional fields standardized with placeholders.  
+- The *Condition* field fully numeric, with `0` marking unknown values.  
+- Date and time split into separate columns for easier grouping, filtering, and chronological analysis.  
+- A consistent structure ready for reporting and visualization.
+
 ## Conclusion
 
 ### Summary
