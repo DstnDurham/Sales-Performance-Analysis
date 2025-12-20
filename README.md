@@ -1,6 +1,8 @@
 # Sales Performance Analysis
 Find the dataset [HERE](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)
 
+<img width="1926" height="1314" alt="image" src="https://github.com/user-attachments/assets/4c4ddf81-b9ac-48e6-90ba-c796f2625326" />
+
 ## Overview
 Sales analysis is the process of examining transactional data to understand how products, customers, and stores contribute to overall business performance. By analyzing sales records, organizations can identify trends, measure profitability, and uncover opportunities for growth. 
 
@@ -20,7 +22,7 @@ The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collectio
 - **Transmission:** The type of transmission in the vehicle (e.g., automatic).
 - **VIN**: Vehicle Identification Number, a unique code for each vehicle.
 - **State:** The state where the vehicle is registered.
-- **Condition:** Condition of the vehicle, possibly rated on a scale.
+- **Condition:** Condition of the vehicle, on a scale of 0 - 49.
 - **Odometer:** The mileage or distance traveled by the vehicle.
 - **Color:** The color of the vehicle (e.g., white).
 - **Interior:** The interior color of the vehicle (e.g., black).
@@ -103,18 +105,117 @@ The resulting columns were renamed to:
 |-----------|-------|-----|------|----------|
 | Wed | Feb | 04 | 2015 | 04:30:00 |
 
+### Mapping Table Standardization
 
-### Outcome
+In addition to handling missing values and transforming dates, the dataset contained inconsistent entries in the Make column (e.g., “GMC Truck,” “Chev Truck,” “Mercedes-B,” “Vw,” “Landrover”). These variations would fragment analysis if left uncorrected.
+
+To address this, a mapping table was created in Excel with two fields:
+
+- Make: the raw, inconsistent values.
+- StandardName: the unified brand name (e.g., “GMC Truck” tp “GMC”, “Mercedes-B” to “Mercedes-Benz”).
+
+<img width="876" height="790" alt="image" src="https://github.com/user-attachments/assets/3ef183c9-470e-440a-8fd1-409a9f3c543a" />
+
+### Outcome and Final Schema
 
 After applying these transformations in Power Query, the dataset was reloaded into Excel with:
 
 - All critical records intact and complete.  
 - Optional fields standardized with placeholders.  
 - The *Condition* field fully numeric, with `0` marking unknown values.  
-- Date and time split into separate columns for easier grouping, filtering, and chronological analysis.  
+- Date and time split into separate columns for easier grouping, filtering, and chronological analysis.
+- Make column standardized via mapping table, eliminating duplicate brand variations
 - A consistent structure ready for reporting and visualization.
+
+| Column        | Transformation Applied                                | Purpose / Notes                          |
+|---------------|--------------------------------------------------------|------------------------------------------|
+| Year          | No missing values                                      | Used for yearly trend analysis            |
+| Make          | Standardized via mapping table (e.g., GMC Truck to GMC) | Ensures consistent brand aggregation      |
+| Model         | Retained blanks                                        | Descriptive, low null count               |
+| Trim          | Nulls replaced with "Unknown"                          | Preserves dataset size                    |
+| Body          | Nulls replaced with "Unknown"                          | Standardized descriptive field            |
+| Transmission  | Nulls replaced with "Unknown"                          | High null count handled with placeholder  |
+| VIN           | Rows with nulls removed                                | Critical unique identifier                |
+| State         | No missing values                                      | Used for geographic analysis              |
+| Condition     | Nulls replaced with 0 ("Unknown")                      | Numeric scale 1–49, standardized          |
+| Odometer      | Retained blanks                                        | Low null count, numeric field             |
+| Color         | Nulls replaced with "Unknown"                          | Descriptive field                         |
+| Interior      | Nulls replaced with "Unknown"                          | Descriptive field                         |
+| Seller        | No missing values                                      | Source of transaction                     |
+| MMR           | Retained blanks                                        | Low null count, numeric field             |
+| Selling Price | Rows with nulls removed                                | Critical for revenue analysis             |
+| Sale Date     | Rows with nulls removed; split into components         | Transformed into DayOfWeek, Month, Year, Time |
 
 ## Conclusion
 
 ### Summary
-#### Key Financial Insights
+
+The dataset reflects a large‑scale automotive sales environment with strong throughput and a diverse mix of makes, conditions, and regions.
+- Total Revenue: $7.61B
+- Vehicles Sold: 558,796
+- Average Selling Price: $13,600
+
+### Top 5 Makes by Revenue
+
+| Make      | Revenue          |
+|-----------|------------------|
+| Ford      | $1,362,566,432   |
+| Chevrolet | $723,371,949     |
+| Nissan    | $633,703,805     |
+| Toyota    | $489,089,925     |
+| BMW       | $446,509,513     |
+| **Grand Total** | **$3,655,241,624** |
+
+Ford alone contributes ~37% of all revenue, outperforming every other make by a wide margin. Chevrolet, Nissan, and Toyota form a strong mid‑tier cluster, while BMW leads the premium segment.
+
+### Revenue by Month (2014–2015)
+
+| Month | 2014 Revenue | 2015 Revenue     |
+|-------|--------------|------------------|
+| Jan   | $3,204,525   | $1,868,476,267   |
+| Feb   | $10,500      | $2,218,852,327   |
+| Mar   | —            | $622,105,273     |
+| Apr   | —            | $14,799,755      |
+| May   | —            | $752,163,556     |
+| Jun   | —            | $1,499,835,715   |
+| Jul   | —            | $22,069,764      |
+| Dec   | $604,434,205 | —                |
+
+2015 shows massive revenue expansion, with multiple months exceeding $1B. This suggests a major operational scale‑up or a shift in sourcing strategy.
+
+### Day-of-Week Sales Behavior
+| Day | VIN Count |
+|-----|-----------|
+| Sun | 142       |
+| Mon | 15,769    |
+| Tue | 163,948   |
+| Wed | 166,069   |
+| Thu | 153,750   |
+| Fri | 59,111    |
+| Sat | 7         |
+
+Sales are overwhelmingly concentrated Tuesday–Thursday, accounting for ~85% of all transactions. Weekend activity is nearly nonexistent, indicating a wholesale or auction‑driven environment.
+
+### Average Selling Price by Region
+
+| Region | Avg Selling Price |
+|--------|--------------------|
+| ON     | $17,812.62        |
+| TN     | $17,009.74        |
+| PA     | $15,976.30        |
+| CO     | $15,877.80        |
+| NV     | $15,097.77        |
+| MI     | $14,886.22        |
+| IL     | $14,792.15        |
+| CA     | $14,505.90        |
+| MO     | $14,466.19        |
+| OH     | $14,406.62        |
+
+Average selling price ranges from $6K to $18K, showing strong regional variation. High‑price regions (ON, TN, PA, CO) likely reflect newer or higher‑value inventory, while low‑price regions (NM, MA, OK) may skew toward older or lower‑condition vehicles.
+
+### Key Insights
+- Ford is the primary revenue driver and should be a strategic focus.
+- 2015 is the breakout year, showing massive operational expansion.
+- Sales behavior is weekday‑centric, consistent with auction or wholesale environments.
+- Geographic pricing differences highlight opportunities for targeted sourcing and pricing strategies.
+- Condition scores cluster in mid‑range values, typical for wholesale inventory.
