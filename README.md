@@ -29,11 +29,11 @@ The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collectio
 - **Seller:** The seller of the vehicle.
 - **MMR:** The Manheim Market Report (MMR) values.
 - **Selling Price:** The selling price of the vehicle.
-- **Sale Date:** The date the vehicle was sold including tay of the week and time.
+- **Sale Date:** The date the vehicle was sold including day of the week and time.
 
 ### Data Preprocessing and Cleaning
 
-The first step involed structuring the dataset into an Excel table. This makes the dataset easier to filter, manage, and sort.
+The first step involved structuring the dataset into an Excel table. This makes the dataset easier to filter, manage, and sort.
 
 <img width="267" height="161" alt="image" src="https://github.com/user-attachments/assets/7f2a6b72-4e6c-4018-975f-850996fa0a11" />
 
