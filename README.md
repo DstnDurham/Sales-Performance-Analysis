@@ -1,7 +1,7 @@
 # Sales Performance Analysis
 Find the dataset [HERE](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)
 
-<img width="817" height="110" alt="image" src="https://github.com/user-attachments/assets/ba87ec56-7422-4c4d-86b8-be00b193d0eb" />
+<img width="1868" height="1163" alt="Screenshot 2026-12-05 at 09-00-42 Vehicle Financial Analysis dashboard pdf" src="https://github.com/user-attachments/assets/cd3b5d2e-8bd0-4cd0-adc8-12678f97fe89" />
 
 
 ## Overview
