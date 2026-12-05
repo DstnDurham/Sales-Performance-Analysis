@@ -1,7 +1,8 @@
 # Sales Performance Analysis
 Find the dataset [HERE](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-store-sales-dirty-for-data-cleaning)
 
-<img width="1926" height="1314" alt="image" src="https://github.com/user-attachments/assets/4c4ddf81-b9ac-48e6-90ba-c796f2625326" />
+<img width="817" height="110" alt="image" src="https://github.com/user-attachments/assets/ba87ec56-7422-4c4d-86b8-be00b193d0eb" />
+
 
 ## Overview
 Sales analysis is the process of examining transactional data to understand how products, customers, and stores contribute to overall business performance. By analyzing sales records, organizations can identify trends, measure profitability, and uncover opportunities for growth. 
