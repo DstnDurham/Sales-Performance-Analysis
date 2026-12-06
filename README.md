@@ -7,10 +7,12 @@ Find the dataset [HERE](https://www.kaggle.com/datasets/ahmedmohamed2003/retail-
 ## Overview
 Sales analysis is the process of examining transactional data to understand how products, customers, and stores contribute to overall business performance. By analyzing sales records, organizations can identify trends, measure profitability, and uncover opportunities for growth. 
 
-When sales performance analysis is used effectively, it serves as a powerful tool to drive growth, increase revenue, and enhance overall team performance. By consistently measuring and evaluating key performance metrics, sales leaders can identify what works, what doesn’t, and where opportunities for improvement lie; they create a feedback loop that helps continuously improve the sales process.
+When used effectively, sales performance analysis supports informed business decisions by identifying revenue drivers, customer preferences, and market trends. Measuring and evaluating key performance indicators helps organizations understand what is working, where opportunities exist, and how business operations can be improved.
 
 ## Objective
-The objective of this project is to transform raw, inconsistent retail sale data into meaningful insights through cleaning and analysis. By addressing duplicates, missing values, and formatting errors, the dataset will be prepared for reporting and visualization. 
+The objective of this project is to transform raw, inconsistent automotive sales data into meaningful business insights through data cleaning, standardization, exploratory analysis, and visualization.
+
+Using Excel and Power Query, the project addresses missing values, inconsistent categorical entries, formatting errors, and data quality issues. The cleaned dataset is then used to evaluate vehicle sales performance, revenue distribution, pricing trends, and geographic differences. 
 
 ### Exploratory Analysis
 The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collection of information pertaining to the sales transactions of various vehicles. This dataset encompasses details such as the year, make, model, trim, body type, transmission type, VIN (Vehicle Identification Number), state of registration, condition rating, odometer reading, exterior and interior colors, seller information, Manheim Market Report (MMR) values, selling prices, and sale dates.
@@ -33,6 +35,8 @@ The "Vehicle Sales and Market Trends Dataset" provides a comprehensive collectio
 - **Sale Date:** The date the vehicle was sold including day of the week and time.
 
 ### Data Preprocessing and Cleaning
+
+The initial dataset contained 558,838 records. Excel and Power Query were used to inspect, clean, and standardize the data.
 
 The first step involved structuring the dataset into an Excel table. This makes the dataset easier to filter, manage, and sort.
 
@@ -68,17 +72,30 @@ These counts highlight where data gaps exist, particularly in fields such as Mak
 
 #### Strategy Applied
 
+The cleaning process used different approaches depending on the importance and characteristics of each field.
+
 - Critical Fields (Removed Nulls) : Rows with missing values in VIN, Selling Price, and Sale Date were removed. These fields are essential for uniquely identifying transactions and ensuring accurate reporting.
-- *Condition* Field (Numeric Replacement): Since the Condition column is a numeric scale ranging from 1 to 49, nulls were replaced with the numeric value `0`, representing “Unknown.”
+ 
+- Optional Categorical Fields: Missing values in Trim, Body, and Transmission were replaced with Unknown to preserve records while maintaining consistency.
 
-  <img width="878" height="330" alt="image" src="https://github.com/user-attachments/assets/b9416068-931e-4f5d-b73f-f82b3a105176" />
-
-- Optional Fields (Replaced Nulls): For descriptive fields such as Trim, Body, Transmission, Color, and Interior nulls were replaced with the placeholder value “Unknown”. This preserved the dataset size while maintaining clarity.
-
-  <img width="878" height="372" alt="image" src="https://github.com/user-attachments/assets/c4bf48f1-4076-486c-b87a-ab2a3f8b50e0" />
+- Color and Interior: The 749 missing values in each field were replaced with Unknown. A Unicode-related transformation error was also addressed during the cleaning process.
 
 - Non-Critical Fields (Kept as-is): Fields with very low null counts (e.g., Odometer, MMR, Model) were retained with blanks, as their absence did not materially affect analysis.
 
+The cleaning process preserved usable records while distinguishing between missing critical information and missing descriptive attributes.
+
+
+### Record Corrections and Validation
+
+During validation, an inconsistency was identified in 26 Jetta-related records. Four VIN values had previously been removed because the VIN information was shifted into the State column rather than appearing in the VIN column.
+
+The original source data remained unmodified, allowing the affected records to be investigated and corrected using a separate correction table.
+
+The VIN values were manually reconciled, and the affected records were reviewed against the original source. The issue was treated as a source-data inconsistency rather than a duplicate-record problem.
+
+Previously excluded records without sale dates were also reviewed to ensure the final dataset followed the intended inclusion criteria.
+
+Additional validation included checking record uniqueness and confirming data types.
 
 ### Date Transformation
 The original dataset contained sale date in this format:
@@ -114,25 +131,90 @@ To address this, a mapping table was created in Excel with two fields:
 
 - Make: the raw, inconsistent values.
 - StandardName: the unified brand name (e.g., “GMC Truck” tp “GMC”, “Mercedes-B” to “Mercedes-Benz”).
+  
+| Make | Standardized Name |
+|---|---|
+| Chev Truck | Chevrolet |
+| Chevrolet | Chevrolet |
+| Dodge Tk | Dodge |
+| Dot | Dodge |
+| Ford Tk | Ford |
+| Ford Truck | Ford |
+| Gmc Truck | GMC |
+| Landrover | Land Rover |
+| Mercedes | Mercedes-Benz |
+| Mercedes-B | Mercedes-Benz |
+| Mercedes-Benz | Mercedes-Benz |
+| Vw | Volkswagen |
+| Volkswagen | Volkswagen |
+| Volvo | Volvo |
 
-<img width="876" height="790" alt="image" src="https://github.com/user-attachments/assets/3ef183c9-470e-440a-8fd1-409a9f3c543a" />
+### Body Standardization
+
+A separate mapping table was created for vehicle body types.
+
+The objective was to consolidate variations into consistent categories for analysis.
+
+| Body | Standardized Name |
+|---|---|
+| Access Cab | Truck |
+| Cab Plus | Truck |
+| Cab Plus 4 | Truck |
+| Club Cab | Truck |
+| Crew Cab | Truck |
+| Double Cab | Truck |
+| Extended Cab | Truck |
+| King Cab | Truck |
+| Mega Cab | Truck |
+| Quad Cab | Truck |
+| Regular Cab | Truck |
+| Supercab | Truck |
+| Supercrew | Truck |
+| Beetle Convertible | Convertible |
+| G Convertible | Convertible |
+| G Coupe | Coupe |
+| G Sedan | Sedan |
+| Genesis Coupe | Coupe |
+| Hatchback | Hatchback |
+| Minivan | Minivan |
+| Sedan | Sedan |
+| Suv | SUV |
+| Transit Van | Van |
+| Wagon | Wagon |
+
+The mapping tables allowed inconsistent source values to be consolidated without manually editing individual records.
+
+### Mapping Validation
+
+The mapping process was validated by comparing the original categorical values against the standardized mapping tables.
+
+The final validation confirmed that all 558,821 records were accounted for in the Make and Body mapping processes.
+
+Validation focused on:
+
+    - Confirming that every distinct source value had a corresponding mapping.
+    - Identifying unmatched manufacturer and body-style values.
+    - Correcting trailing spaces and inconsistent spelling.
+    - Confirming that all records received a standardized category.
+    - Verifying the final record count.
+
+This ensured that variations in manufacturer and body-type descriptions would not fragment the results of subsequent pivot table analysis.
 
 ### Outcome and Final Schema
 
 After applying these transformations in Power Query, the dataset was reloaded into Excel with:
 
 - All critical records intact and complete.  
-- Optional fields standardized with placeholders.  
-- The *Condition* field fully numeric, with `0` marking unknown values.  
+- Optional fields standardized with placeholders.   
 - Date and time split into separate columns for easier grouping, filtering, and chronological analysis.
-- Make column standardized via mapping table, eliminating duplicate brand variations
+- Make and Body columns standardized via mapping table, eliminating duplicate brand variations
 - A consistent structure ready for reporting and visualization.
 
 | Column        | Transformation Applied                                | Purpose / Notes                          |
 |---------------|--------------------------------------------------------|------------------------------------------|
 | Year          | No missing values                                      | Used for yearly trend analysis            |
 | Make          | Standardized via mapping table (e.g., GMC Truck to GMC) | Ensures consistent brand aggregation      |
-| Model         | Retained blanks                                        | Descriptive, low null count               |
+| Model         | Nulls replaced with "Unknown"                          | Descriptive, low null count               |
 | Trim          | Nulls replaced with "Unknown"                          | Preserves dataset size                    |
 | Body          | Nulls replaced with "Unknown"                          | Standardized descriptive field            |
 | Transmission  | Nulls replaced with "Unknown"                          | High null count handled with placeholder  |
@@ -147,76 +229,162 @@ After applying these transformations in Power Query, the dataset was reloaded in
 | Selling Price | Rows with nulls removed                                | Critical for revenue analysis             |
 | Sale Date     | Rows with nulls removed; split into components         | Transformed into DayOfWeek, Month, Year, Time |
 
-## Conclusion
+## PivotTable Analysis and Key Findings
+
+PivotTables were developed to evaluate revenue distribution, vehicle characteristics, geographic performance, and transaction activity.
+
+**Total Revenue by Standardized Body**
+| Body Style | Revenue |
+|---|---:|
+| Sedan | $2,963,271,701 |
+| SUV | $2,300,441,069 |
+| Truck | $838,422,680 |
+| Minivan | $294,108,051 |
+| Coupe | $329,406,315 |
+| Hatchback | $262,500,810 |
+| Convertible | $197,502,401 |
+| Wagon | $163,271,616 |
+| Van | $99,255,786 |
+
+Sedans generated the highest revenue, contributing approximately 39.8% of the body-style PivotTable total. SUVs followed at approximately 30.9%.
+Together, sedans and SUVs accounted for approximately 70.7% of the revenue represented in this analysis.
+Trucks represented another significant category, generating approximately $838 million.
+
+Key finding: Sedans and SUVs were the dominant revenue-generating vehicle categories, indicating strong demand for passenger vehicles and sport utility vehicles within the dataset.
+
+**Top 10 Models by Revenue**
+| Model | Revenue |
+|---|---:|
+| F-150 | $270,515,259 |
+| Altima | $220,490,358 |
+| Escape | $165,642,552 |
+| Fusion | $159,587,470 |
+| G Sedan | $147,837,706 |
+| Explorer | $140,065,219 |
+| Camry | $139,851,483 |
+| 3 Series | $137,361,280 |
+| Edge | $110,433,019 |
+| Silverado 1500 | $106,597,196 |
+
+The Ford F-150 generated the highest revenue among individual models, exceeding $270 million.
+The Nissan Altima ranked second, generating approximately $220 million. Ford also appeared prominently through the Escape, Fusion, Explorer, and Edge.
+
+Key finding: Revenue was concentrated among a relatively small group of high-performing models. The Ford F-150 was the leading individual model, while Ford vehicles appeared frequently among the top revenue contributors.
+
+**Revenue by Month**
+| Month | 2014 Revenue | 2015 Revenue | Total Revenue |
+|---|---:|---:|---:|
+| January | $3,204,525 | $1,850,943,632 | $1,854,148,157 |
+| February | $10,500 | $2,185,685,104 | $2,185,695,604 |
+| March | — | $612,975,547 | $612,975,547 |
+| April | — | $14,623,005 | $14,623,005 |
+| May | — | $740,406,282 | $740,406,282 |
+| June | — | $1,436,203,275 | $1,436,203,275 |
+| July | — | $20,259,414 | $20,259,414 |
+| December | $604,176,855 | — | $604,176,855 |
+
+January and February were the strongest revenue-generating months, with February leading at approximately $2.19 billion.
+June and May also generated substantial revenue, while April and July recorded considerably lower totals.
+The distribution indicates that revenue was concentrated in the first half of the year, particularly January, February, and June.
+
+Key finding: Monthly revenue was unevenly distributed, with February representing the strongest month in the available transaction data.
+
+**Average Selling Price by Condition**
+| Condition | Average Selling Price |
+|---:|---:|
+| 1 | $3,925.24 |
+| 2 | $5,692.14 |
+| 3 | $12,275.29 |
+| 4 | $17,724.54 |
+| 5 | $24,723.88 |
+| 11 | $4,504.48 |
+| 15 | $3,913.54 |
+| 21 | $7,330.60 |
+| 25 | $8,839.98 |
+| 30 | — |
+| 35 | $13,370.99 |
+| 40 | — |
+| 41 | $17,333.35 |
+| 45 | $20,021.23 |
+| 49 | $22,905.85 |
+
+The table above highlights selected condition ratings; the complete PivotTable includes additional ratings.
+The average selling price generally increases with higher condition ratings.
+Vehicles with higher condition scores tend to command higher selling prices, reflecting the relationship between vehicle condition and market value.
+For example, vehicles with a condition rating of 49 averaged $22,905.85, compared with $3,925.24 for vehicles rated 1.
+
+Key finding: Vehicle condition is an important factor associated with selling price. Higher-rated vehicles generally achieve higher average transaction values.
+
+**Average Selling Price by State**
+| State | Average Selling Price |
+|---|---:|
+| ON | $17,820.58 |
+| TN | $17,009.19 |
+| PA | $15,946.15 |
+| CO | $15,875.89 |
+| NV | $15,080.92 |
+| MI | $14,891.67 |
+| IL | $14,788.74 |
+| CA | $14,466.19 |
+| MO | $14,466.95 |
+| OH | $14,413.08 |
+| FL | $13,892.17 |
+| NJ | $13,613.07 |
+| TX | $13,206.91 |
+| MA | $6,769.83 |
+| NM | $6,271.60 |
+
+Ontario (ON) recorded the highest average selling price at $17,820.58, followed by Tennessee (TN) at $17,009.19.
+Pennsylvania, Colorado, and Nevada also recorded averages above $15,000.
+New Mexico recorded the lowest average among the listed regions at $6,271.60.
+
+Key finding: Average selling prices varied considerably by geographic region. The differences may reflect variations in vehicle condition, model composition, inventory mix, and regional market characteristics.
+
+**Revenue by Transmission**
+| Transmission | Revenue |
+|---|---:|
+| Automatic | $6,344,611,996 |
+| Manual | $188,135,150 |
+
+Automatic transmission vehicles generated the overwhelming majority of revenue, representing approximately 97.1% of the transmission PivotTable total.
+Manual transmission vehicles accounted for approximately 2.9%.
+
+Key finding: Automatic vehicles dominated the sales mix, generating substantially more revenue than manual transmission vehicles.
+
+**Sales Revenue by Day of the Week**
+| Day | Revenue |
+|---|---:|
+| Sunday | $2,190,450 |
+| Monday | $166,304,095 |
+| Tuesday | $2,079,110,432 |
+| Wednesday | $2,250,821,913 |
+| Thursday | $2,086,632,671 |
+| Friday | $883,387,537 |
+| Saturday | $41,041 |
+
+Wednesday generated the highest revenue, exceeding $2.25 billion.
+Tuesday and Thursday also generated more than $2 billion each.
+Combined, Tuesday through Thursday represented approximately 86% of the revenue in this PivotTable.
+Weekend activity was minimal, with Sunday and Saturday contributing comparatively little revenue.
+
+Key finding: Revenue generation was heavily concentrated between Tuesday and Thursday, suggesting that transaction activity followed a weekday-oriented sales schedule.
 
 ### Summary
 
-The dataset reflects a large‑scale automotive sales environment with strong throughput and a diverse mix of makes, conditions, and regions.
-- Total Revenue: $7.61B
-- Vehicles Sold: 558,796
-- Average Selling Price: $13,600
+The project transformed an initially inconsistent dataset containing 558,838 records into a standardized dataset containing 558,821 records.
+The cleaning process addressed missing values, inconsistent naming conventions, date formatting, Unicode-related errors, and unusual record-level inconsistencies.
+Mapping tables were developed to standardize vehicle manufacturers and body styles, while additional validation ensured that all records were accounted for in the final cleaned dataset.
 
-### Top 5 Makes by Revenue
+| KPI | Final Value |
+|---|---:|
+| Total Records | 558,821 |
+| Total Selling Price | $7,606,283,687 |
+| Average Selling Price | $13,611.31 |
 
-| Make      | Revenue          |
-|-----------|------------------|
-| Ford      | $1,362,566,432   |
-| Chevrolet | $723,371,949     |
-| Nissan    | $633,703,805     |
-| Toyota    | $489,089,925     |
-| BMW       | $446,509,513     |
-| **Grand Total** | **$3,655,241,624** |
-
-Ford alone contributes ~37% of all revenue, outperforming every other make by a wide margin. Chevrolet, Nissan, and Toyota form a strong mid‑tier cluster, while BMW leads the premium segment.
-
-### Revenue by Month (2014–2015)
-
-| Month | 2014 Revenue | 2015 Revenue     |
-|-------|--------------|------------------|
-| Jan   | $3,204,525   | $1,868,476,267   |
-| Feb   | $10,500      | $2,218,852,327   |
-| Mar   | —            | $622,105,273     |
-| Apr   | —            | $14,799,755      |
-| May   | —            | $752,163,556     |
-| Jun   | —            | $1,499,835,715   |
-| Jul   | —            | $22,069,764      |
-| Dec   | $604,434,205 | —                |
-
-2015 shows massive revenue expansion, with multiple months exceeding $1B. This suggests a major operational scale‑up or a shift in sourcing strategy.
-
-### Day-of-Week Sales Behavior
-| Day | VIN Count |
-|-----|-----------|
-| Sun | 142       |
-| Mon | 15,769    |
-| Tue | 163,948   |
-| Wed | 166,069   |
-| Thu | 153,750   |
-| Fri | 59,111    |
-| Sat | 7         |
-
-Sales are overwhelmingly concentrated Tuesday–Thursday, accounting for ~85% of all transactions. Weekend activity is nearly nonexistent, indicating a wholesale or auction‑driven environment.
-
-### Average Selling Price by Region
-
-| Region | Avg Selling Price |
-|--------|--------------------|
-| ON     | $17,812.62        |
-| TN     | $17,009.74        |
-| PA     | $15,976.30        |
-| CO     | $15,877.80        |
-| NV     | $15,097.77        |
-| MI     | $14,886.22        |
-| IL     | $14,792.15        |
-| CA     | $14,505.90        |
-| MO     | $14,466.19        |
-| OH     | $14,406.62        |
-
-Average selling price ranges from $6K to $18K, showing strong regional variation. High‑price regions (ON, TN, PA, CO) likely reflect newer or higher‑value inventory, while low‑price regions (NM, MA, OK) may skew toward older or lower‑condition vehicles.
-
-### Key Insights
-- Ford is the primary revenue driver and should be a strategic focus.
-- 2015 is the breakout year, showing massive operational expansion.
-- Sales behavior is weekday‑centric, consistent with auction or wholesale environments.
-- Geographic pricing differences highlight opportunities for targeted sourcing and pricing strategies.
-- Condition scores cluster in mid‑range values, typical for wholesale inventory.
+* Vehicle Categories: Sedans and SUVs were the largest revenue-generating body styles.  
+* Top Model: The Ford F-150 generated the highest revenue among individual models.  
+* Monthly Performance: February was the strongest revenue-generating month.  
+* Vehicle Condition: Higher condition ratings generally corresponded with higher average selling prices.  
+* Geographic Performance: Ontario recorded the highest average selling price among the listed regions.  
+* Transmission: Automatic vehicles accounted for the vast majority of transmission-related revenue.  
+* Transaction Timing: Tuesday through Thursday accounted for approximately 86% of the revenue in the day-of-week analysis. 
