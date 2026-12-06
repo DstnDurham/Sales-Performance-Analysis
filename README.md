@@ -250,7 +250,7 @@ Sedans generated the highest revenue, contributing approximately 39.8% of the bo
 Together, sedans and SUVs accounted for approximately 70.7% of the revenue represented in this analysis.
 Trucks represented another significant category, generating approximately $838 million.
 
-Key finding: Sedans and SUVs were the dominant revenue-generating vehicle categories, indicating strong demand for passenger vehicles and sport utility vehicles within the dataset.
+**Key finding**: Sedans and SUVs were the dominant revenue-generating vehicle categories, indicating strong demand for passenger vehicles and sport utility vehicles within the dataset.
 
 **Top 10 Models by Revenue**
 | Model | Revenue |
@@ -269,7 +269,7 @@ Key finding: Sedans and SUVs were the dominant revenue-generating vehicle catego
 The Ford F-150 generated the highest revenue among individual models, exceeding $270 million.
 The Nissan Altima ranked second, generating approximately $220 million. Ford also appeared prominently through the Escape, Fusion, Explorer, and Edge.
 
-Key finding: Revenue was concentrated among a relatively small group of high-performing models. The Ford F-150 was the leading individual model, while Ford vehicles appeared frequently among the top revenue contributors.
+**Key finding**: Revenue was concentrated among a relatively small group of high-performing models. The Ford F-150 was the leading individual model, while Ford vehicles appeared frequently among the top revenue contributors.
 
 **Revenue by Month**
 | Month | 2014 Revenue | 2015 Revenue | Total Revenue |
@@ -287,7 +287,7 @@ January and February were the strongest revenue-generating months, with February
 June and May also generated substantial revenue, while April and July recorded considerably lower totals.
 The distribution indicates that revenue was concentrated in the first half of the year, particularly January, February, and June.
 
-Key finding: Monthly revenue was unevenly distributed, with February representing the strongest month in the available transaction data.
+**Key finding**: Monthly revenue was unevenly distributed, with February representing the strongest month in the available transaction data.
 
 **Average Selling Price by Condition**
 | Condition | Average Selling Price |
@@ -313,7 +313,7 @@ The average selling price generally increases with higher condition ratings.
 Vehicles with higher condition scores tend to command higher selling prices, reflecting the relationship between vehicle condition and market value.
 For example, vehicles with a condition rating of 49 averaged $22,905.85, compared with $3,925.24 for vehicles rated 1.
 
-Key finding: Vehicle condition is an important factor associated with selling price. Higher-rated vehicles generally achieve higher average transaction values.
+**Key finding**: Vehicle condition is an important factor associated with selling price. Higher-rated vehicles generally achieve higher average transaction values.
 
 **Average Selling Price by State**
 | State | Average Selling Price |
@@ -338,7 +338,7 @@ Ontario (ON) recorded the highest average selling price at $17,820.58, followed 
 Pennsylvania, Colorado, and Nevada also recorded averages above $15,000.
 New Mexico recorded the lowest average among the listed regions at $6,271.60.
 
-Key finding: Average selling prices varied considerably by geographic region. The differences may reflect variations in vehicle condition, model composition, inventory mix, and regional market characteristics.
+**Key finding**: Average selling prices varied considerably by geographic region. The differences may reflect variations in vehicle condition, model composition, inventory mix, and regional market characteristics.
 
 **Revenue by Transmission**
 | Transmission | Revenue |
@@ -349,7 +349,7 @@ Key finding: Average selling prices varied considerably by geographic region. Th
 Automatic transmission vehicles generated the overwhelming majority of revenue, representing approximately 97.1% of the transmission PivotTable total.
 Manual transmission vehicles accounted for approximately 2.9%.
 
-Key finding: Automatic vehicles dominated the sales mix, generating substantially more revenue than manual transmission vehicles.
+**Key finding**: Automatic vehicles dominated the sales mix, generating substantially more revenue than manual transmission vehicles.
 
 **Sales Revenue by Day of the Week**
 | Day | Revenue |
@@ -367,7 +367,7 @@ Tuesday and Thursday also generated more than $2 billion each.
 Combined, Tuesday through Thursday represented approximately 86% of the revenue in this PivotTable.
 Weekend activity was minimal, with Sunday and Saturday contributing comparatively little revenue.
 
-Key finding: Revenue generation was heavily concentrated between Tuesday and Thursday, suggesting that transaction activity followed a weekday-oriented sales schedule.
+**Key finding**: Revenue generation was heavily concentrated between Tuesday and Thursday, suggesting that transaction activity followed a weekday-oriented sales schedule.
 
 ### Summary
 
